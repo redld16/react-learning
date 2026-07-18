@@ -1,6 +1,6 @@
 import { useState, useTransition } from 'react';
 import { useDispatch } from 'react-redux';
-import { setSearchQuerry } from '../redux/features/searchSlice';
+import { setSearchQuery } from '../redux/features/searchSlice';
 
 const SearchBar = () => {
   const [searchText, setSearchText] = useState('');
@@ -12,7 +12,7 @@ const SearchBar = () => {
     if (!searchText.trim()) return;
 
     startTransition(() => {
-      dispatch(setSearchQuerry(searchText));
+      dispatch(setSearchQuery(searchText));
     });
   };
 

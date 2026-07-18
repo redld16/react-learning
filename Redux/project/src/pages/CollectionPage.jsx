@@ -14,12 +14,12 @@ const CollectionPage = () => {
 
   return (
     <div className="w-full">
-      <div className="flex justify-between items-center mb-8">
+      <div className="flex justify-between items-center my-8">
         <h2 className="text-2xl font-bold">My Saved Media</h2>
         {collectionItems.length > 0 && (
           <button
             onClick={handleClearAll}
-            className="bg-red-600 hover:bg-red-500 text-white px-4 py-2 rounded-lg font-semibold transition active:scale-95"
+            className="bg-indigo-500 hover:bg-indigo-700 cursor-pointer dark:bg-indigo-700 hover:dark:bg-indigo-800 text-white px-4 py-2 rounded-lg font-semibold transition active:scale-95"
           >
             Clear All
           </button>
