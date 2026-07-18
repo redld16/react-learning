@@ -8,16 +8,28 @@ export const searchSlice = createSlice({
     results: [],
     loading: false,
     error: '',
+    page: 1,
   },
   reducers: {
-    setSearchQuerry: (state, action) => {
+    setSearchQuery: (state, action) => {
       state.query = action.payload;
+      state.page = 1;
+      state.results = [];
     },
     setActiveTab: (state, action) => {
       state.activeTab = action.payload;
+      state.page = 1;
+      state.results = [];
+    },
+    incrementPage: (state) => {
+      state.page += 1;
     },
     setResults: (state, action) => {
       state.results = action.payload;
+      state.loading = false;
+    },
+    appendResults: (state, action) => {
+      state.results = [...state.results, ...action.payload];
       state.loading = false;
     },
     setLoading: (state, action) => {
@@ -32,15 +44,17 @@ export const searchSlice = createSlice({
       state.results = [];
       state.loading = false;
       state.error = null;
-      
+      state.page = 1;
     },
   },
 });
 
 export const {
-  setSearchQuerry,
+  setSearchQuery,
   setActiveTab,
   setResults,
+  appendResults,
+  incrementPage,
   setLoading,
   setError,
   clearResults,

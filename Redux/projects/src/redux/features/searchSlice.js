@@ -10,7 +10,7 @@ export const searchSlice = createSlice({
     error: '',
   },
   reducers: {
-    setSearchQuerry: (state, action) => {
+    setSearchQuery: (state, action) => {
       state.query = action.payload;
     },
     setActiveTab: (state, action) => {
@@ -37,7 +37,7 @@ export const searchSlice = createSlice({
 });
 
 export const {
-  setSearchQuerry,
+  setSearchQuery,
   setActiveTab,
   setResults,
   setLoading,
